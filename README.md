@@ -95,6 +95,25 @@ NODE_PATH=<web3.js node_modules> node send.js <program-id> <blob-pubkey> 1 14000
 - If you do want an SBF verifier, it has to be written for SBF: heap-allocated matrices, no
   by-value 26 KB structs, and probably SHAKE in assembly/syscall with a CU budget of < 1.4M.
 
+
+## Submit to the leaderboard
+
+The **1.4M challenge** lives at <https://www.opengrant.tech/1.4m>: get an ML-DSA-44 verifier under the
+1.4M CU per-transaction cap and land on the board.
+
+Rules: fixed vector (`gen/` → `blob.bin`, 3,932 B), judged on `solana-test-validator` (Agave 4.4.2)
+with `ComputeBudget.setComputeUnitLimit(1_400_000)`; the verify instruction must succeed and stay
+under 1,400,000 CU; a mutated message must be rejected.
+
+Open a PR adding an entry to `leaderboard.json`:
+
+```json
+{"name": "your name", "handle": "@you", "cu": 1234567, "repo": "https://github.com/...", "notes": "what you changed"}
+```
+
+The organiser re-runs the submitted program with the fixed vector and updates the entry with the
+measured `computeUnitsConsumed` before merging.
+
 ## Caveats
 
 - One crate version, one vector, one validator (Agave 4.4.2). "Exceeded" is a lower bound.
