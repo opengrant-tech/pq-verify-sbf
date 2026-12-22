@@ -1,0 +1,7 @@
+[package]
+name = "pq-gen"
+version = "0.1.0"
+edition = "2021"
+
+[dependencies]
+fips204 = { version = "0.5", default-features = false, features = ["ml-dsa-44", "default-rng"] }

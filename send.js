@@ -1,0 +1,24 @@
+const {Connection, Keypair, PublicKey, TransactionInstruction, Transaction, ComputeBudgetProgram} = require('@solana/web3.js');
+const fs = require('fs');
+(async () => {
+  const conn = new Connection('http://127.0.0.1:8899', 'confirmed');
+  const payer = Keypair.fromSecretKey(Uint8Array.from(JSON.parse(fs.readFileSync('/Users/myai/pq-verify-cu/payer.json','utf8'))));
+  const prog = new PublicKey(process.argv[2]);
+  const blob = new PublicKey(process.argv[3]);
+  const tag = parseInt(process.argv[4] || '1');
+  const cu = parseInt(process.argv[5] || '1400000');
+  const ix = new TransactionInstruction({programId: prog, keys: [{pubkey: blob, isSigner:false, isWritable:false}], data: Buffer.from([tag])});
+  const tx = new Transaction().add(ComputeBudgetProgram.setComputeUnitLimit({units: cu}));
+  if (process.argv[6]) tx.add(ComputeBudgetProgram.requestHeapFrame({bytes: parseInt(process.argv[6])}));
+  tx.add(ix);
+  tx.feePayer = payer.publicKey;
+  tx.recentBlockhash = (await conn.getLatestBlockhash()).blockhash;
+  tx.sign(payer);
+  const sig = await conn.sendRawTransaction(tx.serialize());
+  console.log('sig', sig);
+  const conf = await conn.confirmTransaction(sig, 'confirmed');
+  console.log('err', JSON.stringify(conf.value.err));
+  const t = await conn.getTransaction(sig, {maxSupportedTransactionVersion: 0});
+  console.log('CU', t && t.meta && t.meta.computeUnitsConsumed);
+  console.log('logs', t && t.meta && JSON.stringify(t.meta.logMessages));
+})();

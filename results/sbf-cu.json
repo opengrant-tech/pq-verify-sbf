@@ -1,0 +1,54 @@
+{
+  "toolchain": {
+    "solana_test_validator": "4.4.2 (Agave)",
+    "cargo_build_sbf": "4.5.0",
+    "platform_tools": "v1.57",
+    "rust": "1.95.0",
+    "crate": "ml-dsa 0.0.4 (RustCrypto, default-features=false, no_std)",
+    "vector_gen": "fips204 0.5.2"
+  },
+  "vector": {
+    "pk": 1312,
+    "sig": 2420,
+    "msg": 200,
+    "blob_account_bytes": 3932,
+    "host_verify": true
+  },
+  "instructions": {
+    "0_noop": {
+      "cu": 299
+    },
+    "4_try_from_vk": {
+      "cu_log": 122
+    },
+    "5_decode_sig": {
+      "cu_log": 33767
+    },
+    "2_decode_vk": {
+      "exceeded": true,
+      "cu_limit": 1400000
+    },
+    "3_decode_vk_and_sig": {
+      "exceeded": true,
+      "cu_limit": 1400000
+    },
+    "1_full_verify": {
+      "exceeded": true,
+      "cu_limit": 1400000
+    }
+  },
+  "stack_frames_bytes": {
+    "limit": 4096,
+    "verify_blob": 60992,
+    "do_decode_vk": 24768,
+    "do_decode_both": 35008,
+    "do_decode_sig_only": 10368,
+    "Signature_decode": 9920,
+    "VerifyingKey_decode": 34240
+  },
+  "host_aarch64_micros": {
+    "decode_vk": 375.4,
+    "decode_sig": 20.1,
+    "verify": 304.5
+  }
+}

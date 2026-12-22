@@ -1,0 +1,12 @@
+cargo-build-sbf 4.5.0 stack-frame check (SBF limit: 4096 bytes per frame)
+
+  frame 60992 B  pq_verify_cu::verify_blob
+  frame 34240 B  ml_dsa::VerifyingKey<MlDsa44>::decode
+  frame 35008 B  pq_verify_cu::do_decode_both
+  frame 24768 B  pq_verify_cu::do_decode_vk
+  frame 10368 B  pq_verify_cu::do_decode_sig_only
+  frame  9920 B  ml_dsa::Signature<MlDsa44>::decode
+  frame  4160 B  core::iter::adapters::map::Map<...>::next (NttMatrix mul)
+
+All exceed the 4096 B maximum; cargo-build-sbf prints
+  "Exceeding the maximum stack offset may cause undefined behavior during execution."
